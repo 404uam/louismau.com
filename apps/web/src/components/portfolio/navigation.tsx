@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 import type { SectionLink } from "@/app/types/portfolio";
 import { Button } from "@/components/ui/button";
+import { ModeToggle } from "../ui/theme-selector";
 import styles from "./portfolio.module.css";
 import { useResume } from "./resume-dialog";
 import { useSidebar } from "./sidebar-state";
@@ -176,6 +177,9 @@ export function PortfolioNavigation({
 						View resume
 					</Button>
 					{footer}
+					<div className={styles.themeToggle}>
+						<ModeToggle />
+					</div>
 				</div>
 			</div>
 		</aside>

@@ -147,13 +147,6 @@
 	gap: 0.6rem;
 }
 
-.statusDot {
-	width: 0.45rem;
-	height: 0.45rem;
-	border-radius: 50%;
-	background: #c58c6d;
-}
-
 .demoCanvas {
 	position: relative;
 	min-height: 28rem;
@@ -207,12 +200,45 @@
 	line-height: 1.8;
 }
 
+.storyNav {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0.5rem;
+	padding-block: 0.75rem clamp(1.5rem, 4vw, 3rem);
+	overflow-x: auto;
+	border-top: 1px solid var(--border);
+	scrollbar-width: thin;
+}
+
+.storyNav a {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	min-height: 2.75rem;
+	padding-inline: 1rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--card);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+	transition:
+		border-color 160ms ease,
+		background-color 160ms ease;
+}
+
+.storyNav a:hover,
+.storyNav a:focus-visible {
+	border-color: var(--foreground);
+	background: var(--accent);
+}
+
 .storySection,
 .nextSection {
 	display: grid;
 	gap: 2rem;
 	padding-block: clamp(3rem, 7vw, 6rem);
 	border-top: 1px solid var(--border);
+	scroll-margin-top: 1.5rem;
 }
 
 .proseGrid {
@@ -283,28 +309,6 @@
 	padding: 0.55rem 0.75rem;
 	border: 1px solid var(--border);
 	background: var(--card);
-}
-
-.checkList {
-	display: grid;
-	gap: 0.75rem;
-	margin-top: 0.5rem;
-}
-
-.checkList li {
-	position: relative;
-	padding-left: 1.5rem;
-}
-
-.checkList li::before {
-	content: "";
-	position: absolute;
-	top: 0.75rem;
-	left: 0;
-	width: 0.45rem;
-	height: 0.45rem;
-	border-radius: 50%;
-	background: var(--foreground);
 }
 
 .nextSection {

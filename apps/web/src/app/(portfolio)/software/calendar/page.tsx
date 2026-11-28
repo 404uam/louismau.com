@@ -38,25 +38,18 @@ export default function CalendarCaseStudyPage() {
 				</div>
 
 				<div className={styles.heroCopy}>
-					<p className={portfolioStyles.label}>
-						Case study / 2026 / In development
-					</p>
-					<h1>Calendar, without the clutter.</h1>
+					<h1>Calendar</h1>
 					<p className={styles.introduction}>{description}</p>
 				</div>
 
 				<dl className={styles.facts}>
-					<div>
-						<dt>Role</dt>
-						<dd>Product design & engineering</dd>
-					</div>
 					<div>
 						<dt>Platform</dt>
 						<dd>Web & desktop</dd>
 					</div>
 					<div>
 						<dt>Data model</dt>
-						<dd>Local-first</dd>
+						<dd>Local-first, remote-sync across device</dd>
 					</div>
 					<div>
 						<dt>Status</dt>
@@ -84,45 +77,24 @@ export default function CalendarCaseStudyPage() {
 			>
 				<div className={styles.sectionIntro}>
 					<div>
-						<p className={portfolioStyles.label}>Product preview / Static</p>
-						<h2 id="demo-title">The completed month view, at a glance.</h2>
+						<h3 id="demo-title">The Calendar, at a glance.</h3>
 					</div>
 					<p>
 						This lightweight representation mirrors the implemented calendar
-						layout and sample information. It is intentionally static: the
-						portfolio does not load personal data or access calendar storage.
+						layout and sample information. There are more views for Week, 3-Day,
+						and Day.
 					</p>
 				</div>
 
 				<div className={styles.demoPreview}>
-					<div className={styles.demoChrome}>
-						<div>
-							<span className={styles.statusDot} aria-hidden="true" />
-							<span>Static product preview</span>
-						</div>
-						<span>November 2026</span>
-					</div>
 					<div className={styles.demoCanvas} aria-hidden="true">
 						<CalendarPreview />
-					</div>
-					<div className={styles.demoFooter}>
-						<p>
-							Shown here: the implemented month layout with sample events,
-							tasks, overflow items, and the available calendar time scales.
-						</p>
-						<ul aria-label="Available calendar views">
-							<li>Month</li>
-							<li>Week</li>
-							<li>3-day</li>
-							<li>Day</li>
-						</ul>
 					</div>
 				</div>
 			</section>
 
 			<article id="design-story" className={styles.article}>
 				<header className={styles.articleHeader}>
-					<p className={portfolioStyles.label}>Design notes / 01</p>
 					<h2>
 						A calendar should reduce decisions, not add another dashboard.
 					</h2>
@@ -134,8 +106,15 @@ export default function CalendarCaseStudyPage() {
 					</p>
 				</header>
 
-				<section className={styles.storySection}>
-					<p className={portfolioStyles.label}>The brief</p>
+				<nav className={styles.storyNav} aria-label="Design story sections">
+					<a href="#preamble">Preamble</a>
+					<a href="#design-decisions">Design Decisions</a>
+					<a href="#architecture">Architecture</a>
+					<a href="#future-work">Future Work</a>
+				</nav>
+
+				<section id="preamble" className={styles.storySection}>
+					<p className={portfolioStyles.label}>Preamble</p>
 					<div className={styles.proseGrid}>
 						<h3>Start with attention.</h3>
 						<div className={styles.prose}>
@@ -150,12 +129,18 @@ export default function CalendarCaseStudyPage() {
 								able to open the calendar, find the next relevant decision, and
 								continue with their day without configuring a system first.
 							</p>
+							<p>
+								The portfolio preview uses a fixed sample month rather than real
+								personal data. It demonstrates the completed layout without
+								requesting permissions, creating an account, or accessing
+								IndexedDB.
+							</p>
 						</div>
 					</div>
 				</section>
 
-				<section className={styles.storySection}>
-					<p className={portfolioStyles.label}>Design decisions / 02</p>
+				<section id="design-decisions" className={styles.storySection}>
+					<p className={portfolioStyles.label}>Design Decisions</p>
 					<div className={styles.decisionGrid}>
 						<div className={styles.decision}>
 							<LayoutIcon size={22} aria-hidden />
@@ -187,8 +172,8 @@ export default function CalendarCaseStudyPage() {
 					</div>
 				</section>
 
-				<section className={styles.storySection}>
-					<p className={portfolioStyles.label}>Architecture / 03</p>
+				<section id="architecture" className={styles.storySection}>
+					<p className={portfolioStyles.label}>Architecture</p>
 					<div className={styles.proseGrid}>
 						<h3>Simple at the edge, structured underneath.</h3>
 						<div className={styles.prose}>
@@ -215,36 +200,9 @@ export default function CalendarCaseStudyPage() {
 					</div>
 				</section>
 
-				<section className={styles.storySection}>
-					<p className={portfolioStyles.label}>What the preview shows / 04</p>
-					<div className={styles.proseGrid}>
-						<h3>Useful in a minute, honest about its boundaries.</h3>
-						<div className={styles.prose}>
-							<p>
-								The portfolio preview uses a fixed sample month rather than real
-								personal data. It makes the completed layout understandable
-								without asking for permissions, creating an account, or
-								accessing IndexedDB.
-							</p>
-							<ul className={styles.checkList}>
-								<li>
-									Distinguish events from tasks without adding visual noise.
-								</li>
-								<li>
-									Keep dates, items, and overflow states readable at a glance.
-								</li>
-								<li>Expose month, week, 3-day, and single-day time scales.</li>
-								<li>
-									Separate the portfolio representation from personal data.
-								</li>
-							</ul>
-						</div>
-					</div>
-				</section>
-
-				<section className={styles.nextSection}>
+				<section id="future-work" className={styles.nextSection}>
 					<div>
-						<p className={portfolioStyles.label}>Next / Release scope</p>
+						<p className={portfolioStyles.label}>Future Work</p>
 						<h2>Prove the daily loop before expanding the surface area.</h2>
 					</div>
 					<p>
