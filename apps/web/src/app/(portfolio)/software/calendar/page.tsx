@@ -1,8 +1,8 @@
 import {
 	DatabaseIcon,
 	GithubLogoIcon,
-	LayoutIcon,
 	LockKeyIcon,
+	YoutubeLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -95,14 +95,15 @@ export default function CalendarCaseStudyPage() {
 
 			<article id="design-story" className={styles.article}>
 				<header className={styles.articleHeader}>
-					<h2>
-						A calendar should reduce decisions, not add another dashboard.
-					</h2>
+					<h2>It all started with a YouTube video</h2>
 					<p>
-						Most calendar tools are good at storing time. The harder problem is
-						helping someone understand it at a glance. This project explores how
-						much the interface can remove while preserving the detail power
-						users need.
+						I was watching/listening to the Waveform Podcast, and Marques
+						(MKBHD) mentioned his love for organizing his life and the tools
+						that could make it even easier. So I thought, how hard could it be?
+						Oh boy... Most calendar tools are good at storing events. The harder
+						problem is helping someone combine their calendar events, daily
+						to-dos, reminders and other random chaos that pops up into a simple,
+						manageable application that works without much fiddling.
 					</p>
 				</header>
 
@@ -116,24 +117,36 @@ export default function CalendarCaseStudyPage() {
 				<section id="preamble" className={styles.storySection}>
 					<p className={portfolioStyles.label}>Preamble</p>
 					<div className={styles.proseGrid}>
-						<h3>Start with attention.</h3>
+						<h3>What was I thinking?!</h3>
+						<a
+							href="https://www.youtube.com/watch?v=dUMY3Xhmzjc"
+							target="_blank"
+							rel="noopener"
+						>
+							<Button size={"sm"} color="red">
+								For the Curious (1:21:40)
+								<YoutubeLogoIcon />
+							</Button>
+						</a>
 						<div className={styles.prose}>
 							<p>
-								The visual language is intentionally quiet: strong typographic
-								hierarchy, restrained color, and one clear moment of emphasis
-								for the current date. Events should support the day instead of
-								turning the month into a wall of labels.
+								I started this project with the naive assumption that with the
+								power of AI, this would be a simple task to solve. Fortunately,
+								the implementation was fairly straightforward, and it helped
+								keep my development skills sharp. But the edge cases, such as
+								DST handling when an event straddles when DST kicks in or kicks
+								off, or when a user travels to a different timezone, would
+								require you to shift all the events and choose how to anchor
+								events so you could begin thinking about making a decision. All
+								of this will require a deeper dive into the design decisions
+								section, as well as the technologies I considered along the way.
 							</p>
 							<p>
-								The same principle shapes the product model. A person should be
-								able to open the calendar, find the next relevant decision, and
-								continue with their day without configuring a system first.
-							</p>
-							<p>
-								The portfolio preview uses a fixed sample month rather than real
-								personal data. It demonstrates the completed layout without
-								requesting permissions, creating an account, or accessing
-								IndexedDB.
+								This project uses TypeScript and Rust as its main languages; for
+								storage, I chose IndexedDB, a NoSQL store. I used Next.JS as the
+								React framework and router, Tauri for the Rust framework, and
+								Shadcn for the design components, along with other open-source
+								designs available through Shadcn.
 							</p>
 						</div>
 					</div>
@@ -143,21 +156,19 @@ export default function CalendarCaseStudyPage() {
 					<p className={portfolioStyles.label}>Design Decisions</p>
 					<div className={styles.decisionGrid}>
 						<div className={styles.decision}>
-							<LayoutIcon size={22} aria-hidden />
-							<h3>One surface, four time scales</h3>
-							<p>
-								Month, week, 3-day, and day views share the same navigation and
-								event language. The user changes perspective without relearning
-								the interface.
-							</p>
-						</div>
-						<div className={styles.decision}>
 							<DatabaseIcon size={22} aria-hidden />
 							<h3>Local-first by default</h3>
 							<p>
 								IndexedDB storage through Dexie keeps the core experience quick
 								and available without depending on a remote account just to view
-								a schedule.
+								a schedule. I could have used SQLite, but that would require
+								saving a separate file somewhere and packaging it with the
+								application. Since Tauri already renders the web app as a
+								standalone application, I can rely on IndexedDB being shipped
+								and accessible in most modern browsers. This let me focus on how
+								CRUD interactions for events and tasks work, rather than how a
+								client would sync their events, and save remote storage for a
+								later stage in the project.
 							</p>
 						</div>
 						<div className={styles.decision}>
@@ -175,7 +186,7 @@ export default function CalendarCaseStudyPage() {
 				<section id="architecture" className={styles.storySection}>
 					<p className={portfolioStyles.label}>Architecture</p>
 					<div className={styles.proseGrid}>
-						<h3>Simple at the edge, structured underneath.</h3>
+						<h3>Structured like how Martine Fowler preaches</h3>
 						<div className={styles.prose}>
 							<p>
 								The application uses Next.js and TypeScript for the interface,
