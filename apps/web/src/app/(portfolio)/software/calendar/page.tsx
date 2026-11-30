@@ -106,15 +106,15 @@ export default function CalendarCaseStudyPage() {
 						manageable application that works without much fiddling.
 					</p>
 				</header>
-
-				<nav className={styles.storyNav} aria-label="Design story sections">
-					<a href="#preamble">Preamble</a>
-					<a href="#design-decisions">Design Decisions</a>
-					<a href="#architecture">Architecture</a>
-					<a href="#future-work">Future Work</a>
-				</nav>
-
 				<section id="preamble" className={styles.storySection}>
+					<nav className={styles.storyNav} aria-label="Design story sections">
+						<span className={styles.storyNavLabel}>Quick links</span>
+						<a href="#preamble">Preamble</a>
+						<a href="#design-decisions">Design Decisions</a>
+						<a href="#architecture">Architecture</a>
+						<a href="#future-work">Future Work</a>
+					</nav>
+
 					<p className={portfolioStyles.label}>Preamble</p>
 					<div className={styles.proseGrid}>
 						<h3>What was I thinking?!</h3>

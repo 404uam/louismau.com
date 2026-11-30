@@ -189,7 +189,7 @@
 
 .articleHeader {
 	max-width: 54rem;
-	padding-block: clamp(4rem, 9vw, 8rem);
+	padding-top: clamp(4rem, 9vw, 8rem);
 }
 
 .articleHeader > p:last-child {
@@ -203,11 +203,22 @@
 .storyNav {
 	display: flex;
 	flex-wrap: nowrap;
+	align-items: center;
 	gap: 0.5rem;
-	padding-block: 0.75rem clamp(1.5rem, 4vw, 3rem);
+	padding-block: clamp(1.5rem, 4vw, 3rem);
 	overflow-x: auto;
-	border-top: 1px solid var(--border);
 	scrollbar-width: thin;
+}
+
+.storyNavLabel {
+	flex: 0 0 auto;
+	margin-right: 0.25rem;
+	font:
+		0.625rem / 1 var(--font-source-code-pro),
+		monospace;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
 }
 
 .storyNav a {
@@ -239,6 +250,12 @@
 	padding-block: clamp(3rem, 7vw, 6rem);
 	border-top: 1px solid var(--border);
 	scroll-margin-top: 1.5rem;
+}
+
+.storySection:first-of-type {
+	padding-top: 0;
+	border-top: 0;
+	gap: 1.5rem;
 }
 
 .proseGrid {
