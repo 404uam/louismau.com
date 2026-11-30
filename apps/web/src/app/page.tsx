@@ -1,4 +1,3 @@
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PortfolioNavigation } from "@/components/portfolio/navigation";
@@ -6,6 +5,8 @@ import styles from "@/components/portfolio/portfolio.module.css";
 import { ResumeProvider } from "@/components/portfolio/resume-dialog";
 import { SocialLinks } from "@/components/portfolio/social-links";
 import { Button } from "@/components/ui/button";
+import { projects } from "@/data/projects";
+import type { SectionLink } from "./types/portfolio";
 
 const title = "Portfolio | Louis Mau";
 const description =
@@ -18,6 +19,15 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+	const projs = projects.map((project) => {
+		console.log(project.name);
+		const sectionLink: SectionLink = {
+			id: project.id,
+			label: project.name,
+		};
+		return sectionLink;
+	});
+
 	return (
 		<div className={`${styles.site} ${styles.entrySite}`}>
 			<a href="#main-content" className={styles.skipLink}>
@@ -26,7 +36,7 @@ export default function Home() {
 			<ResumeProvider>
 				<PortfolioNavigation
 					collapsible
-					projects={[]}
+					projects={projs}
 					collections={[]}
 					footer={
 						<>
@@ -47,18 +57,14 @@ export default function Home() {
 						<SocialLinks />
 						<nav aria-label="Choose a portfolio" className={styles.directions}>
 							<Button asChild className={styles.directionLink}>
-								<Link href="/software">
-									Software <ArrowUpRightIcon size={18} aria-hidden />
-								</Link>
+								<Link href="/software">Software</Link>
 							</Button>
 							<Button
 								asChild
 								variant="outline"
 								className={styles.directionLink}
 							>
-								<Link href="/photography">
-									Photography <ArrowUpRightIcon size={18} aria-hidden />
-								</Link>
+								<Link href="/photography">Photography</Link>
 							</Button>
 						</nav>
 					</main>

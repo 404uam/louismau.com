@@ -1,16 +1,12 @@
 "use client";
 
-import {
-	ArrowRightIcon,
-	ArrowUpRightIcon,
-	ListIcon,
-	XIcon,
-} from "@phosphor-icons/react/dist/ssr";
+import { ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 import type { SectionLink } from "@/app/types/portfolio";
 import { Button } from "@/components/ui/button";
+import { ModeToggle } from "../ui/theme-selector";
 import styles from "./portfolio.module.css";
 import { useResume } from "./resume-dialog";
 import { useSidebar } from "./sidebar-state";
@@ -33,8 +29,11 @@ export function PortfolioNavigation({
 	const toggleRef = useRef<HTMLButtonElement>(null);
 	const sidebarRef = useRef<HTMLElement>(null);
 	const { openResume } = useResume();
-	const isSoftware = pathname === "/software";
-	const sections = isSoftware ? projects : collections;
+	const isSoftware =
+		pathname === "/software" || pathname.startsWith("/software/");
+	const isPhotography =
+		pathname === "/photography" || pathname.startsWith("/photography/");
+	const sections = isSoftware ? projects : isPhotography ? collections : [];
 
 	function closeMenu() {
 		setOpen(false);
@@ -129,24 +128,29 @@ export function PortfolioNavigation({
 							<li key={href}>
 								<Link
 									href={href}
-									aria-current={pathname === href ? "page" : undefined}
+									aria-current={
+										(href === "/software" && isSoftware) ||
+										(href === "/photography" && isPhotography)
+											? "page"
+											: undefined
+									}
 									className={styles.disciplineLink}
 									onClick={collapsible ? undefined : closeMenu}
 								>
 									{label}
-									{pathname === href ? (
-										<ArrowRightIcon size={18} aria-hidden />
-									) : (
-										<ArrowUpRightIcon size={18} aria-hidden />
-									)}
 								</Link>
-								{pathname === href && sections.length > 0 ? (
+								{((href === "/software" && isSoftware) ||
+									(href === "/photography" && isPhotography)) &&
+								sections.length > 0 ? (
 									<ul className={styles.sectionLinks}>
 										{sections.map(({ id, label: sectionLabel }) => (
 											<li key={id}>
-												<a href={`#${id}`} onClick={closeMenu}>
+												<Link
+													href={id}
+													aria-current={pathname === id ? "page" : undefined}
+												>
 													{sectionLabel}
-												</a>
+												</Link>
 											</li>
 										))}
 									</ul>
@@ -170,9 +174,12 @@ export function PortfolioNavigation({
 							openResume(returnTo ?? event.currentTarget);
 						}}
 					>
-						View resume <ArrowUpRightIcon size={18} aria-hidden />
+						View resume
 					</Button>
 					{footer}
+					<div className={styles.themeToggle}>
+						<ModeToggle />
+					</div>
 				</div>
 			</div>
 		</aside>
