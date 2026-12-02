@@ -86,7 +86,10 @@ export function PhotoGallery({
 						>
 							<CarouselContent className={styles.photoCarouselContent}>
 								{collection.photos.map((photo, index) => (
-									<CarouselItem key={photo.id}>
+									<CarouselItem
+										className="md:basis-1/2 lg:basis-1/3"
+										key={photo.id}
+									>
 										<PhotoFigure
 											photo={photo}
 											featured={
