@@ -1,4 +1,11 @@
 import type { Photo, PhotoCollection } from "@/app/types/portfolio";
+import {
+	Carousel,
+	CarouselContent,
+	CarouselItem,
+	CarouselNext,
+	CarouselPrevious,
+} from "@/components/ui/carousel";
 import { visibleCollections } from "@/lib/portfolio";
 import { Photo as PhotoComponent } from "./photo";
 import styles from "./portfolio.module.css";
@@ -6,24 +13,17 @@ import styles from "./portfolio.module.css";
 function PhotoFigure({
 	photo,
 	featured = false,
-	hero = false,
 }: {
 	photo: Photo;
 	featured?: boolean;
-	hero?: boolean;
 }) {
 	return (
-		<figure className={`${styles.photo} ${hero ? styles.photoHero : ""}`}>
+		<figure className={styles.photo}>
 			<PhotoComponent
-				key={photo.srcUrl}
 				image={photo}
 				crop={featured}
 				objectPosition={photo.objectPosition}
-				sizes={
-					hero
-						? "(min-width: 1536px) 39rem, (min-width: 1024px) calc(60vw - 13rem), (min-width: 768px) 60vw, calc(100vw - 3rem)"
-						: "(min-width: 1536px) 32rem, (min-width: 1024px) calc((100vw - 22rem) / 2), (min-width: 640px) calc((100vw - 6rem) / 2), calc(100vw - 3rem)"
-				}
+				sizes="(min-width: 1536px) 68rem, (min-width: 1024px) calc(100vw - 25rem), calc(100vw - 3rem)"
 			/>
 			{photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
 		</figure>
@@ -62,12 +62,7 @@ export function PhotoGallery({
 				))}
 			</nav>
 			{visible.map((collection) => {
-				const featured =
-					collection.layout === "featured" && collection.photos.length >= 3;
-				const featurePhotos = featured ? collection.photos.slice(0, 3) : [];
-				const gridPhotos = featured
-					? collection.photos.slice(3)
-					: collection.photos;
+				const hasMultiplePhotos = collection.photos.length > 1;
 				return (
 					<section
 						key={collection.id}
@@ -81,25 +76,35 @@ export function PhotoGallery({
 							</h2>
 							{collection.description ? <p>{collection.description}</p> : null}
 						</header>
-						{featured ? (
-							<div className={styles.photoFeature}>
-								{featurePhotos.map((photo, index) => (
-									<PhotoFigure
-										key={photo.id}
-										photo={photo}
-										featured
-										hero={index === 0}
-									/>
+						<Carousel
+							className={styles.photoCarousel}
+							aria-label={`${collection.title} photo carousel`}
+							opts={{
+								align: "start",
+								loop: hasMultiplePhotos,
+							}}
+						>
+							<CarouselContent className={styles.photoCarouselContent}>
+								{collection.photos.map((photo, index) => (
+									<CarouselItem key={photo.id}>
+										<PhotoFigure
+											photo={photo}
+											featured={
+												collection.layout === "featured" &&
+												collection.photos.length >= 3 &&
+												index < 3
+											}
+										/>
+									</CarouselItem>
 								))}
-							</div>
-						) : null}
-						{gridPhotos.length > 0 ? (
-							<div className={styles.photoGrid}>
-								{gridPhotos.map((photo) => (
-									<PhotoFigure key={photo.id} photo={photo} />
-								))}
-							</div>
-						) : null}
+							</CarouselContent>
+							{hasMultiplePhotos ? (
+								<>
+									<CarouselPrevious className="hidden sm:inline-flex" />
+									<CarouselNext className="hidden sm:inline-flex" />
+								</>
+							) : null}
+						</Carousel>
 					</section>
 				);
 			})}

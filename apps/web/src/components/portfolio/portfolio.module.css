@@ -462,14 +462,11 @@
 	font-size: 0.75rem;
 	color: var(--muted-foreground);
 }
-.photoGrid,
-.photoFeature {
-	display: grid;
-	align-items: start;
-	gap: 1.5rem;
+.photoCarousel {
+	margin-inline: 3rem;
 }
-.photoFeature + .photoGrid {
-	margin-top: 1.5rem;
+.photoCarouselContent {
+	align-items: start;
 }
 .photo {
 	display: flex;
@@ -547,9 +544,6 @@
 }
 
 @media (min-width: 640px) {
-	.photoGrid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
 	.content {
 		padding-inline: 2rem;
 	}
@@ -558,18 +552,10 @@
 	.projectGrid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	.photoFeature {
-		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-		grid-template-rows: repeat(2, minmax(0, 1fr));
-		align-items: stretch;
-	}
-	.photoHero {
-		grid-row: span 2;
-	}
-	.photoHero .media {
-		flex: 1;
-		min-height: 20rem;
-		aspect-ratio: auto;
+}
+@media (max-width: 639px) {
+	.photoCarousel {
+		margin-inline: 0;
 	}
 }
 @media (min-width: 1024px) {
