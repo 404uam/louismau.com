@@ -1,7 +1,7 @@
 import type { Photo, PhotoCollection } from "@/app/types/portfolio";
 import { visibleCollections } from "@/lib/portfolio";
+import { Photo as PhotoComponent } from "./photo";
 import styles from "./portfolio.module.css";
-import { PortfolioImage } from "./portfolio-image";
 
 function PhotoFigure({
 	photo,
@@ -14,8 +14,8 @@ function PhotoFigure({
 }) {
 	return (
 		<figure className={`${styles.photo} ${hero ? styles.photoHero : ""}`}>
-			<PortfolioImage
-				key={photo.src}
+			<PhotoComponent
+				key={photo.srcUrl}
 				image={photo}
 				crop={featured}
 				objectPosition={photo.objectPosition}

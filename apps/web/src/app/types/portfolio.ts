@@ -1,8 +1,6 @@
 export interface PortfolioImage {
-	src: string;
+	srcUrl: string;
 	alt: string;
-	width: number;
-	height: number;
 }
 
 export interface Project {

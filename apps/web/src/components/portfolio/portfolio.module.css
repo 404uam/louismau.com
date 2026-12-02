@@ -379,6 +379,21 @@
 	background: var(--muted);
 	overflow: hidden;
 }
+.photoZoomTrigger,
+.photoZoomImage {
+	width: 100%;
+}
+.photoZoomTrigger {
+	height: auto;
+}
+.photoZoomImage {
+	display: block;
+	height: auto;
+}
+.cropped .photoZoomTrigger,
+.cropped .photoZoomImage {
+	height: 100%;
+}
 .projectPreviewLink:hover .media {
 	opacity: 0.92;
 }
