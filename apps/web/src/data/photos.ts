@@ -2,36 +2,30 @@ import type { PhotoCollection } from "@/app/types/portfolio";
 
 export const collections: readonly PhotoCollection[] = [
 	{
-		id: "test",
-		title: "Test",
-		layout: "featured",
-		photos: [
-			{
-				id: "223a2273a",
-				srcUrl: "https://photos.louismau.com/223A2273.jpg",
-				alt: "223A2273",
-			},
-			{
-				id: "223a2273b",
-				srcUrl: "https://photos.louismau.com/223A2273.jpg",
-				alt: "223A2273",
-			},
-		],
-	},
-	{
-		id: "test2",
-		title: "Test2",
+		id: "japan",
+		title: "Japan",
+		description: "Photos of Japan",
 		layout: "grid",
 		photos: [
 			{
-				id: "223a22731",
-				srcUrl: "https://photos.louismau.com/223A2194-2.png",
-				alt: "223A2273g",
+				id: "223a0457-c97fe1db2c",
+				srcUrl: "https://photos.louismau.com/japan/223a0457-c97fe1db2c.jpg",
+				alt: "223A0457",
 			},
 			{
-				id: "223a22732",
-				srcUrl: "https://photos.louismau.com/223A2194-2.png",
-				alt: "223A2273g",
+				id: "223a0228-376ae82452",
+				srcUrl: "https://photos.louismau.com/japan/223a0228-376ae82452.jpg",
+				alt: "223A0228",
+			},
+			{
+				id: "223a0367-2-51506ca429",
+				srcUrl: "https://photos.louismau.com/japan/223a0367-2-51506ca429.jpg",
+				alt: "223A0367 2",
+			},
+			{
+				id: "223a0508-c7ab444810",
+				srcUrl: "https://photos.louismau.com/japan/223a0508-c7ab444810.jpg",
+				alt: "223A0508",
 			},
 		],
 	},
