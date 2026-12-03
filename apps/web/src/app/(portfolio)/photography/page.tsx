@@ -17,7 +17,7 @@ export default function PhotographyPage() {
 		<main id="main-content" tabIndex={-1} className={styles.content}>
 			<header className={styles.pageHeader}>
 				<div className={styles.pageHeading}>
-					<h2>{title}</h2>
+					<h1>{title}</h1>
 				</div>
 			</header>
 			<PhotoGallery collections={collections} />
