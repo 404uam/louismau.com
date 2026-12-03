@@ -22,9 +22,16 @@ export function Photo({
 }) {
 	const [failed, setFailed] = useState(false);
 	const responsiveSource = getResponsivePhotoSource(image.srcUrl);
+	const placeholderStyle =
+		!crop && image.width && image.height
+			? { aspectRatio: `${image.width} / ${image.height}` }
+			: undefined;
 
 	return (
-		<div className={`${styles.media} ${crop ? styles.cropped : ""}`}>
+		<div
+			className={`${styles.media} ${crop ? styles.cropped : ""}`}
+			style={placeholderStyle}
+		>
 			{failed ? (
 				<div role="img" aria-label={image.alt} className={styles.imageFallback}>
 					<ImageBrokenIcon size={28} aria-hidden />
@@ -38,6 +45,8 @@ export function Photo({
 					sizes={sizes}
 					loading="lazy"
 					decoding="async"
+					width={image.width}
+					height={image.height}
 					style={{
 						width: "100%",
 						height: crop ? "100%" : "auto",
@@ -56,6 +65,8 @@ export function Photo({
 							sizes={sizes}
 							loading="lazy"
 							decoding="async"
+							width={image.width}
+							height={image.height}
 							data-zoom-src={responsiveSource.zoomSrc}
 							className={styles.photoZoomImage}
 							style={{

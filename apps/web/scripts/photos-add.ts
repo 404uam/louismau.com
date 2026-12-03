@@ -207,7 +207,11 @@ function validateCollections(
 				!photo.alt.trim() ||
 				(photo.caption !== undefined && typeof photo.caption !== "string") ||
 				(photo.objectPosition !== undefined &&
-					typeof photo.objectPosition !== "string")
+					typeof photo.objectPosition !== "string") ||
+				(photo.width !== undefined &&
+					(typeof photo.width !== "number" || photo.width <= 0)) ||
+				(photo.height !== undefined &&
+					(typeof photo.height !== "number" || photo.height <= 0))
 			) {
 				throw new Error(
 					`Collection "${candidate.title}" contains an invalid photo.`,

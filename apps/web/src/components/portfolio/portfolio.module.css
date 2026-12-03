@@ -379,6 +379,9 @@
 	background: var(--muted);
 	overflow: hidden;
 }
+.media:not(.cropped) {
+	aspect-ratio: 4 / 3;
+}
 .photoZoomTrigger,
 .photoZoomImage {
 	width: 100%;
