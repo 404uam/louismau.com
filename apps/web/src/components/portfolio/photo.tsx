@@ -4,6 +4,7 @@ import { ImageBrokenIcon } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
 import type { PortfolioImage as ImageData } from "@/app/types/portfolio";
 import * as ImageZoom from "@/components/ui/image-zoom";
+import { getResponsivePhotoSource } from "@/lib/photo-images";
 import styles from "./portfolio.module.css";
 
 export function Photo({
@@ -20,6 +21,7 @@ export function Photo({
 	zoom?: boolean;
 }) {
 	const [failed, setFailed] = useState(false);
+	const responsiveSource = getResponsivePhotoSource(image.srcUrl);
 
 	return (
 		<div className={`${styles.media} ${crop ? styles.cropped : ""}`}>
@@ -30,9 +32,12 @@ export function Photo({
 				</div>
 			) : !zoom ? (
 				<img
-					src={image.srcUrl}
+					src={responsiveSource.src}
+					srcSet={responsiveSource.srcSet}
 					alt={image.alt}
 					sizes={sizes}
+					loading="lazy"
+					decoding="async"
 					style={{
 						width: "100%",
 						height: crop ? "100%" : "auto",
@@ -45,10 +50,13 @@ export function Photo({
 				<ImageZoom.Root>
 					<ImageZoom.Trigger className={styles.photoZoomTrigger}>
 						<ImageZoom.Image
-							src={image.srcUrl}
+							src={responsiveSource.src}
+							srcSet={responsiveSource.srcSet}
 							alt={image.alt}
 							sizes={sizes}
-							data-zoom-src={image.srcUrl}
+							loading="lazy"
+							decoding="async"
+							data-zoom-src={responsiveSource.zoomSrc}
 							className={styles.photoZoomImage}
 							style={{
 								objectFit: crop ? "cover" : "contain",

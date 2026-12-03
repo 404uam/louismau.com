@@ -3,6 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { getResponsivePhotoSource } from "../src/lib/photo-images";
 import {
 	createPhotoPlans,
 	inferAltText,
@@ -65,4 +66,57 @@ test("creates stable collision-resistant photo URLs", async (t) => {
 	assert.equal(first[0].id, second[0].id);
 	assert.equal(first[0].srcUrl, second[0].srcUrl);
 	assert.equal(first[0].contentType, "image/jpeg");
+});
+
+test("builds responsive Cloudflare photo sources", () => {
+	const source = getResponsivePhotoSource(
+		"https://photos.louismau.com/japan/example.jpg?version=1",
+	);
+
+	assert.deepEqual(source, {
+		src: "https://photos.louismau.com/japan/example.jpg?version=1",
+		srcSet: undefined,
+		zoomSrc: "https://photos.louismau.com/japan/example.jpg?version=1",
+	});
+});
+
+test("routes manifest photos through restricted Cloudflare presets", () => {
+	const source = getResponsivePhotoSource(
+		"https://photos.louismau.com/japan/223a0457-c97fe1db2c.jpg",
+	);
+
+	assert.equal(
+		source.src,
+		"/photo/1024/japan/223a0457-c97fe1db2c.jpg",
+	);
+	assert.match(
+		source.srcSet ?? "",
+		/\/photo\/320\/japan\/223a0457-c97fe1db2c\.jpg 320w/,
+	);
+	assert.match(
+		source.srcSet ?? "",
+		/\/photo\/1920\/japan\/223a0457-c97fe1db2c\.jpg 1920w/,
+	);
+	assert.equal(
+		getResponsivePhotoSource(
+			"https://photos.louismau.com/japan/223a0457-c97fe1db2c.jpg",
+		).zoomSrc,
+		"/photo/1920/japan/223a0457-c97fe1db2c.jpg",
+	);
+});
+
+test("leaves unsupported or unknown image sources unchanged", () => {
+	const remoteUrl = "https://images.example.com/example.jpg";
+	const localUrl = "/images/example.jpg";
+
+	assert.deepEqual(getResponsivePhotoSource(remoteUrl), {
+		src: remoteUrl,
+		srcSet: undefined,
+		zoomSrc: remoteUrl,
+	});
+	assert.deepEqual(getResponsivePhotoSource(localUrl), {
+		src: localUrl,
+		srcSet: undefined,
+		zoomSrc: localUrl,
+	});
 });

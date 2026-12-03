@@ -23,7 +23,7 @@ function PhotoFigure({
 				image={photo}
 				crop={featured}
 				objectPosition={photo.objectPosition}
-				sizes="(min-width: 1536px) 68rem, (min-width: 1024px) calc(100vw - 25rem), calc(100vw - 3rem)"
+				sizes="(min-width: 1536px) 21rem, (min-width: 1024px) calc((100vw - 28rem) / 3), (min-width: 768px) calc((100vw - 10rem) / 2), (min-width: 640px) calc(100vw - 10rem), calc(100vw - 3rem)"
 			/>
 			{photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
 		</figure>
