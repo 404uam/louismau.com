@@ -3,8 +3,8 @@ import Link from "next/link";
 import type { Project } from "@/app/types/portfolio";
 import { Button } from "@/components/ui/button";
 import { CalendarPreview } from "./calendar-preview";
+import { Photo } from "./photo";
 import styles from "./portfolio.module.css";
-import { PortfolioImage } from "./portfolio-image";
 
 function ProjectCard({
 	project,
@@ -14,9 +14,10 @@ function ProjectCard({
 	featured?: boolean;
 }) {
 	const preview = project.preview ? (
-		<PortfolioImage
-			key={project.preview.src}
+		<Photo
+			key={project.preview.srcUrl}
 			image={project.preview}
+			zoom={false}
 			sizes={
 				featured
 					? "(min-width: 1536px) 36rem, (min-width: 1024px) calc(60vw - 13rem), calc(100vw - 3rem)"

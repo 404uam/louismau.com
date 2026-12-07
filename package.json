@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "photos:add": "pnpm --dir apps/web photos:add",
     "prepare": "husky"
   },
   "keywords": [],

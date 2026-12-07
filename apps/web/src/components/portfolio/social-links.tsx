@@ -1,5 +1,5 @@
 import {
-	EnvelopeSimpleIcon,
+	EnvelopeIcon,
 	GithubLogoIcon,
 	InstagramLogoIcon,
 	LinkedinLogoIcon,
@@ -12,36 +12,40 @@ import {
 } from "@/consts";
 import styles from "./portfolio.module.css";
 
-const socialLinks = [
-	{ href: GITHUB_URL, label: "GitHub", Icon: GithubLogoIcon },
-	{ href: LINKEDIN_URL, label: "LinkedIn", Icon: LinkedinLogoIcon },
+const links = [
+	{
+		href: GITHUB_URL,
+		label: "GitHub (opens in a new tab)",
+		icon: GithubLogoIcon,
+	},
+	{
+		href: LINKEDIN_URL,
+		label: "LinkedIn (opens in a new tab)",
+		icon: LinkedinLogoIcon,
+	},
 	{
 		href: PHOTOGRAPHY_INSTAGRAM_URL,
-		label: "Photography Instagram",
-		Icon: InstagramLogoIcon,
+		label: "Photography Instagram (opens in a new tab)",
+		icon: InstagramLogoIcon,
 	},
+	{ href: EMAIL_URL, label: "Email Louis Mau", icon: EnvelopeIcon },
 ];
 
 export function SocialLinks() {
 	return (
-		<ul className={styles.socialLinks} aria-label="Social and contact links">
-			{socialLinks.map(({ href, label, Icon }) => (
+		<ul aria-label="Social and contact links" className={styles.socialLinks}>
+			{links.map(({ href, label, icon: Icon }) => (
 				<li key={href}>
 					<a
 						href={href}
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label={`${label} (opens in a new tab)`}
+						aria-label={label}
+						target={href === EMAIL_URL ? undefined : "_blank"}
+						rel={href === EMAIL_URL ? undefined : "noopener noreferrer"}
 					>
-						<Icon size={20} aria-hidden />
+						<Icon size={20} weight="light" aria-hidden />
 					</a>
 				</li>
 			))}
-			<li>
-				<a href={EMAIL_URL} aria-label="Email Louis Mau">
-					<EnvelopeSimpleIcon size={20} aria-hidden />
-				</a>
-			</li>
 		</ul>
 	);
 }

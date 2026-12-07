@@ -19,7 +19,7 @@ export function collectionLinks(
 	collections: readonly PhotoCollection[],
 ): SectionLink[] {
 	return visibleCollections(collections).map(({ id, title }) => ({
-		id: `collection-${id}`,
+		id: `/photography#collection-${id}`,
 		label: title,
 	}));
 }
