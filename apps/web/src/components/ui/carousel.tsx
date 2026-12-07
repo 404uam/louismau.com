@@ -88,6 +88,7 @@ function Carousel({
 			}
 		},
 		[orientation, scrollPrev, scrollNext],
+	);
 
 	React.useEffect(() => {
 		if (!api || !setApi) return;
