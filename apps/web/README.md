@@ -55,6 +55,26 @@ While enabled, Edge Middleware rewrites matching page requests to `/maintenance`
 
 Toggling does not require a redeploy. KV changes can take 60 seconds or more to propagate globally. Configure real namespace IDs in `wrangler.jsonc` before deployment.
 
+## Cloudflare configuration reconciliation
+
+After changing routes or custom domains in the Cloudflare dashboard, reconcile them back into [wrangler.jsonc](./wrangler.jsonc):
+
+```bash
+# Requires an authenticated Wrangler login
+pnpm wrangler login
+
+# Report whether local and live configuration differ
+pnpm cf:config:sync --check
+
+# Preview the proposed local JSONC changes
+pnpm cf:config:sync --dry-run
+
+# Write live routes, compatibility settings, and KV binding IDs locally
+pnpm cf:config:sync --write
+```
+
+The sync is read-only by default and only writes declarative configuration; it does not read, write, or store secret values or KV key values.
+
 Enable (production):
 
 ```bash
