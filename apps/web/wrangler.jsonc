@@ -16,6 +16,13 @@
     {
       "pattern": "louismau.com",
       "custom_domain": true,
+      "enabled": true,
+      "previews_enabled": false
+    },
+    {
+      "pattern": "dev.louismau.com",
+      "custom_domain": true,
+      "enabled": false,
       "previews_enabled": true
     }
    ],
